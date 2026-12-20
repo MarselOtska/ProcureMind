@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><title>ProcureMind · Rheinwerk Industries</title>
+  <link rel="stylesheet" href="style.css" />
+  <header>
+    <div class="brand">
+      <svg width="30" height="32" viewBox="0 0 30 32" aria-hidden="true">
+        <path
+          fill="#66baff"
+          d="M1 8 15 0 29 8 15 16ZM1 13 15 21 29 13V20L15 28 1 20Z"
+        /></svg
+      >ProcureMind
+    </div>
+    <nav>
+      <button data-view="case">Investigation</button
+      ><button data-view="lab">Model lab</button
+      ><button data-view="audit">Audit trail</button>
+    </nav>
+    <span class="company">Rheinwerk Industries &nbsp; / &nbsp; DE01</span>
+  </header>
+  <main>
+    <div id="status" role="status"></div>
+    <section id="case" hidden>
+      <div class="top">
+        <div>
+          <small>ACCOUNTS PAYABLE &nbsp; / &nbsp; INVESTIGATIONS</small>
+          <h1>Invoice investigation</h1>
+        </div>
+        <div class="buttons">
+          <a href="invoice.pdf" download>Download sample</a
+          ><button class="primary" id="upload">↑ &nbsp; Upload PDF</button
+          ><input hidden type="file" id="file" accept=".pdf" />
+        </div>
+      </div>
+      <div id="detail"></div>
+    </section>
+    <section id="lab" hidden>
+      <div class="top">
+        <div>
+          <small>PROCUREBENCH &nbsp; / &nbsp; EXPERIMENT 01</small>
+          <h1>Model evaluation laboratory</h1>
+        </div>
+        <a href="results.json" download>Export results ↓</a>
+      </div>
+      <div id="results"></div>
+    </section>
+    <section id="audit" hidden>
+      <small>LOCAL WORKSPACE &nbsp; / &nbsp; LAST 50 EVENTS</small>
+      <h1>Audit trail</h1>
+      <article id="events"></article>
+    </section>
+    <footer>
+      ProcureMind &nbsp; / &nbsp; Created by Marsel Otska
+      <span>Synthetic data · Local SAP CAP · No payments</span>
+    </footer>
+  </main>
+  <script src="app.js"></script>
+</html>

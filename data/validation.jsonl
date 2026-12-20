@@ -1,0 +1,32 @@
+{"supplier": "S1-4", "lang": "EN", "text": "195 x EUR 166. unit price delta: 0 / units vs receipt: 20 / units vs order: 17", "facts": [17, 0, 20], "order": 178, "price": 166, "received": 175, "target": 1}
+{"supplier": "S1-0", "lang": "EN", "text": "277 x EUR 204. unit price delta: 0 / units vs receipt: 0 / units vs order: 0", "facts": [0, 0, 0], "order": 277, "price": 204, "received": 277, "target": 0}
+{"supplier": "S1-0", "lang": "DE", "text": "227 x EUR 198. Preisdifferenz: 0 / Menge vs Eingang: 39 / Menge vs Bestellung: 31", "facts": [31, 0, 39], "order": 196, "price": 198, "received": 188, "target": 1}
+{"supplier": "S1-4", "lang": "DE", "text": "46 x EUR 171. Preisdifferenz: 16 / Menge vs Eingang: 0 / Menge vs Bestellung: 0", "facts": [0, 16, 0], "order": 46, "price": 155, "received": 46, "target": 2}
+{"supplier": "S1-9", "lang": "DE", "text": "341 x EUR 298. Preisdifferenz: 20 / Menge vs Eingang: 0 / Menge vs Bestellung: 0", "facts": [0, 20, 0], "order": 341, "price": 278, "received": 341, "target": 2}
+{"supplier": "S1-7", "lang": "DE", "text": "248 x EUR 260. Preisdifferenz: 0 / Menge vs Eingang: ? / Menge vs Bestellung: 0", "facts": [0, 0, null], "order": 248, "price": 260, "received": null, "target": 3}
+{"supplier": "S1-10", "lang": "DE", "text": "184 x EUR 61. Preisdifferenz: 0 / Menge vs Eingang: ? / Menge vs Bestellung: 0", "facts": [0, 0, null], "order": 184, "price": 61, "received": null, "target": 3}
+{"supplier": "S1-11", "lang": "EN", "text": "153 x EUR 217. unit price delta: 0 / units vs receipt: ? / units vs order: 0", "facts": [0, 0, null], "order": 153, "price": 217, "received": null, "target": 3}
+{"supplier": "S1-1", "lang": "DE", "text": "311 x EUR 200. Preisdifferenz: 14 / Menge vs Eingang: 0 / Menge vs Bestellung: 0", "facts": [0, 14, 0], "order": 311, "price": 186, "received": 311, "target": 2}
+{"supplier": "S1-10", "lang": "EN", "text": "48 x EUR 67. unit price delta: 10 / units vs receipt: 0 / units vs order: 0", "facts": [0, 10, 0], "order": 48, "price": 57, "received": 48, "target": 2}
+{"supplier": "S1-3", "lang": "EN", "text": "220 x EUR 242. unit price delta: 0 / units vs receipt: 0 / units vs order: 0", "facts": [0, 0, 0], "order": 220, "price": 242, "received": 220, "target": 0}
+{"supplier": "S1-6", "lang": "DE", "text": "137 x EUR 61. Preisdifferenz: 8 / Menge vs Eingang: 0 / Menge vs Bestellung: 0", "facts": [0, 8, 0], "order": 137, "price": 53, "received": 137, "target": 2}
+{"supplier": "S1-2", "lang": "DE", "text": "67 x EUR 293. Preisdifferenz: 0 / Menge vs Eingang: 0 / Menge vs Bestellung: 0", "facts": [0, 0, 0], "order": 67, "price": 293, "received": 67, "target": 0}
+{"supplier": "S1-6", "lang": "EN", "text": "101 x EUR 284. unit price delta: 0 / units vs receipt: ? / units vs order: 0", "facts": [0, 0, null], "order": 101, "price": 284, "received": null, "target": 3}
+{"supplier": "S1-12", "lang": "EN", "text": "168 x EUR 194. unit price delta: 0 / units vs receipt: 16 / units vs order: 12", "facts": [12, 0, 16], "order": 156, "price": 194, "received": 152, "target": 1}
+{"supplier": "S1-5", "lang": "DE", "text": "285 x EUR 235. Preisdifferenz: 0 / Menge vs Eingang: ? / Menge vs Bestellung: 0", "facts": [0, 0, null], "order": 285, "price": 235, "received": null, "target": 3}
+{"supplier": "S1-9", "lang": "EN", "text": "425 x EUR 253. unit price delta: 0 / units vs receipt: 39 / units vs order: 32", "facts": [32, 0, 39], "order": 393, "price": 253, "received": 386, "target": 1}
+{"supplier": "S1-7", "lang": "DE", "text": "393 x EUR 104. Preisdifferenz: 0 / Menge vs Eingang: 0 / Menge vs Bestellung: 0", "facts": [0, 0, 0], "order": 393, "price": 104, "received": 393, "target": 0}
+{"supplier": "S1-4", "lang": "DE", "text": "214 x EUR 153. Preisdifferenz: 0 / Menge vs Eingang: 0 / Menge vs Bestellung: 0", "facts": [0, 0, 0], "order": 214, "price": 153, "received": 214, "target": 0}
+{"supplier": "S1-3", "lang": "DE", "text": "221 x EUR 74. Preisdifferenz: 0 / Menge vs Eingang: 33 / Menge vs Bestellung: 32", "facts": [32, 0, 33], "order": 189, "price": 74, "received": 188, "target": 1}
+{"supplier": "S1-5", "lang": "EN", "text": "101 x EUR 119. unit price delta: 11 / units vs receipt: 0 / units vs order: 0", "facts": [0, 11, 0], "order": 101, "price": 108, "received": 101, "target": 2}
+{"supplier": "S1-11", "lang": "EN", "text": "139 x EUR 161. unit price delta: 0 / units vs receipt: 0 / units vs order: 0", "facts": [0, 0, 0], "order": 139, "price": 161, "received": 139, "target": 0}
+{"supplier": "S1-0", "lang": "EN", "text": "47 x EUR 288. unit price delta: 5 / units vs receipt: 0 / units vs order: 0", "facts": [0, 5, 0], "order": 47, "price": 283, "received": 47, "target": 2}
+{"supplier": "S1-12", "lang": "DE", "text": "394 x EUR 134. Preisdifferenz: 0 / Menge vs Eingang: 0 / Menge vs Bestellung: 0", "facts": [0, 0, 0], "order": 394, "price": 134, "received": 394, "target": 0}
+{"supplier": "S1-2", "lang": "EN", "text": "133 x EUR 266. unit price delta: 7 / units vs receipt: 0 / units vs order: 0", "facts": [0, 7, 0], "order": 133, "price": 259, "received": 133, "target": 2}
+{"supplier": "S1-3", "lang": "EN", "text": "221 x EUR 142. unit price delta: 0 / units vs receipt: ? / units vs order: 0", "facts": [0, 0, null], "order": 221, "price": 142, "received": null, "target": 3}
+{"supplier": "S1-2", "lang": "DE", "text": "321 x EUR 179. Preisdifferenz: 0 / Menge vs Eingang: ? / Menge vs Bestellung: 0", "facts": [0, 0, null], "order": 321, "price": 179, "received": null, "target": 3}
+{"supplier": "S1-1", "lang": "EN", "text": "180 x EUR 33. unit price delta: 0 / units vs receipt: ? / units vs order: 0", "facts": [0, 0, null], "order": 180, "price": 33, "received": null, "target": 3}
+{"supplier": "S1-8", "lang": "EN", "text": "324 x EUR 133. unit price delta: 0 / units vs receipt: 0 / units vs order: 0", "facts": [0, 0, 0], "order": 324, "price": 133, "received": 324, "target": 0}
+{"supplier": "S1-1", "lang": "EN", "text": "244 x EUR 24. unit price delta: 0 / units vs receipt: 37 / units vs order: 32", "facts": [32, 0, 37], "order": 212, "price": 24, "received": 207, "target": 1}
+{"supplier": "S1-5", "lang": "DE", "text": "346 x EUR 151. Preisdifferenz: 0 / Menge vs Eingang: 9 / Menge vs Bestellung: 1", "facts": [1, 0, 9], "order": 345, "price": 151, "received": 337, "target": 1}
+{"supplier": "S1-8", "lang": "DE", "text": "169 x EUR 120. Preisdifferenz: 0 / Menge vs Eingang: 35 / Menge vs Bestellung: 31", "facts": [31, 0, 35], "order": 138, "price": 120, "received": 134, "target": 1}

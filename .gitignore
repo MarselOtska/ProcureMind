@@ -1,0 +1,15 @@
+.venv/
+node_modules/
+model/
+adapter/
+*.db*
+*.sqlite*
+*.log
+.env*
+*.pem
+*.key
+.DS_Store
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+web/temp.json

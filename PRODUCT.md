@@ -1,0 +1,1 @@
+ProcureMind serves accounts payable reviewers investigating discrepancies and engineers evaluating classifiers. Reviewers need source evidence and separate order and delivery variances. Engineers need actual held-out predictions, runtime and limitations. All data is fictional. Decisions stay local.

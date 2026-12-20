@@ -1,0 +1,14 @@
+services:
+  replay:
+    build:
+      context: ./public-build
+      dockerfile: ../deploy/Dockerfile
+    ports:
+      - "127.0.0.1:8188:8080"
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL

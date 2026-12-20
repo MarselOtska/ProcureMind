@@ -1,0 +1,11 @@
+---
+applications:
+  - name: procuremind-replay
+    path: ../public-build
+    memory: 128M
+    instances: 1
+    random-route: true
+    buildpacks:
+      - staticfile_buildpack
+    health-check-type: http
+    health-check-http-endpoint: /index.html

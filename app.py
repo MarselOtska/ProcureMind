@@ -1,3 +1,8 @@
+import csv, subprocess, os
+from access import principal, identify
+from knowledge import investigate_policy, answer, retrieve, CLAUSES
+from datetime import date
+from starlette.concurrency import run_in_threadpool
 import base64
 import io, json, sqlite3, re
 from decimal import Decimal as D
@@ -23,7 +28,15 @@ async def guard(request: Request, call_next):
         str(request.base_url).rstrip("/"),
     ):
         return JSONResponse({"detail": "Cross-origin request denied"}, 403)
-    response = await call_next(request)
+    actor=await run_in_threadpool(identify,request.headers.get('authorization',''))
+    if actor is None:return JSONResponse({'detail':'Authentication required'},401,headers={'WWW-Authenticate':'Basic realm="ProcureMind"'})
+    token=principal.set(actor)
+    try:
+        response=await call_next(request)
+    finally:
+        principal.reset(token)
+    response.headers['Cache-Control']='no-store'
+    response.headers['Referrer-Policy']='no-referrer' 
     response.headers["Content-Security-Policy"] = (
         "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'"
     )
@@ -32,7 +45,9 @@ async def guard(request: Request, call_next):
 
 
 def db():
-    c = sqlite3.connect("reviews.db")
+    org=principal.get()[1]
+    c=sqlite3.connect('reviews.db' if not os.getenv('PM_USERS') and org=='demo' else f'reviews-{org}.db')
+    c.execute("create table if not exists actors(event integer primary key, username text)")
     c.execute(
         "create table if not exists events(id integer primary key, at text default current_timestamp, report text, decision text, note text)"
     )
@@ -50,17 +65,30 @@ def parse(raw):
         if len(pdf.pages) != 1:
             raise ValueError
         page = pdf.pages[0]
-        rows = [l.split(" ", 1) for l in page.extract_text().splitlines() if " " in l]
-        f = dict(rows)
-        if len(f) != len(rows) or not re.fullmatch(r"\d{10}", f["Bestellung"]):
-            raise ValueError
         if not (
             100 <= page.width <= 1600
             and 100 <= page.height <= 2000
             and 0.5 <= page.height / page.width <= 2
         ):
             raise ValueError
-        words = page.extract_words()
+        text=page.extract_text()
+        words=page.extract_words()
+        method='Native PDF'
+        if not text.strip():
+            method='Tesseract OCR'
+            stream=io.BytesIO()
+            page.to_image(width=1700,antialias=True).original.save(stream,format='PNG')
+            result=subprocess.run(['tesseract','stdin','stdout','--psm','6','tsv'],input=stream.getvalue(),capture_output=True,timeout=12,check=True)
+            lines={}
+            for w in csv.DictReader(io.StringIO(result.stdout.decode()),delimiter='\t'):
+                if w['level']!='5' or not w['text']:continue
+                key=tuple(w[k] for k in ('block_num','par_num','line_num'))
+                lines.setdefault(key,[]).append(w['text'])
+                words.append({'text':w['text'],'top':float(w['top'])*page.width/1700})
+            text='\n'.join(' '.join(row) for row in lines.values())
+        rows=[l.split(' ',1) for l in text.splitlines() if ' ' in l]
+        f=dict(rows)
+        if len(f)!=len(rows) or not re.fullmatch(r'\d{10}',f['Bestellung']) or not re.fullmatch(r'[A-Za-z0-9-]{1,60}',f['Rechnungsnummer']):raise ValueError
         positions = {}
         for key in f:
             label = next((w for w in words if w["text"] == key), None)
@@ -70,17 +98,7 @@ def parse(raw):
                 )
         buffer = io.BytesIO()
         page.to_image(width=1100, antialias=True).original.save(buffer, format="PNG")
-        return f, positions, base64.b64encode(buffer.getvalue()).decode("ascii")
-
-
-policies = {
-    "Quantity": "§4.2 · Verify excess units with purchasing and receiving before release.",
-    "Price": "§4.3 · Obtain a signed amendment for any unit price change.",
-    "Arithmetic": "§2.1 · Request a corrected invoice when line totals disagree.",
-    "Currency": "§2.2 · Confirm currency before comparing amounts.",
-    "Receipt missing": "§4.1 · Obtain delivery evidence before review.",
-    "Matched": "§5.1 · Route reconciled documents to an authorized reviewer.",
-}
+        return f, positions, method, base64.b64encode(buffer.getvalue()).decode("ascii")
 
 
 def match(f, o, rs):
@@ -116,7 +134,7 @@ def match(f, o, rs):
         overReceipt=gap,
         netVariance=delta,
         flags=flags,
-        evidence=[policies[k] for k in flags],
+        evidence=[],
     )
 
 
@@ -128,7 +146,9 @@ async def investigate(request: Request):
         if len(raw) > 2000000:
             raise HTTPException(413, "Maximum size is 2 MB")
     try:
-        f, y, preview = parse(bytes(raw))
+        f,y,method,preview=await run_in_threadpool(parse,bytes(raw))
+    except FileNotFoundError:
+        raise HTTPException(503,"Install Tesseract for scanned PDFs.")
     except Exception:
         raise HTTPException(
             422, "Use a one-page German sample PDF with a valid order number."
@@ -154,13 +174,15 @@ async def investigate(request: Request):
         raise HTTPException(422, "Unknown purchase order")
     try:
         report = match(f, orders[0], rs)
-        report.update(y=y, number=f["Rechnungsnummer"])
+        report.update(y=y,number=f["Rechnungsnummer"],method=method)
+        await run_in_threadpool(investigate_policy,report)
     except (ValueError, KeyError):
         raise HTTPException(422, "Check supplier, quantity and German amounts")
     with db() as c:
         report["id"] = c.execute(
             "insert into events(report) values(?)", (json.dumps(report),)
         ).lastrowid
+        c.execute('insert into actors values(?,?)',(report['id'],principal.get()[0]))
     report["preview"] = preview
     return report
 
@@ -172,6 +194,8 @@ class Review(BaseModel):
 
 @app.post("/review/{case}")
 def review(case: int, r: Review):
+    if principal.get()[2]!='reviewer':raise HTTPException(403,'Reviewer role required')
+    if len(r.note.strip())<3:raise HTTPException(422,'Provide a meaningful reason')
     with db() as c:
         c.execute("begin immediate")
         row = c.execute(
@@ -188,6 +212,7 @@ def review(case: int, r: Review):
             "insert into events(decision,note) values(?,?)",
             (f"{case}|{r.action}", r.note),
         )
+        c.execute('insert into actors values(last_insert_rowid(),?)',(principal.get()[0],))
     return {"saved": True}
 
 
@@ -196,7 +221,7 @@ def history():
     return (
         db()
         .execute(
-            'select at,coalesce(decision,id || "|Investigated " || json_extract(report,"$.number")),note from events order by id desc limit 50'
+            'select at,coalesce(decision,id || "|Investigated " || json_extract(report,"$.number")),note,(select username from actors where event=events.id) from events order by id desc limit 50'
         )
         .fetchall()
     )
@@ -220,5 +245,33 @@ def prediction(case: int):
     except Exception:
         raise HTTPException(503, "Model unavailable. Financial checks remain active.")
 
+
+class Question(BaseModel):
+    text:str=Field(min_length=2,max_length=250)
+
+def snapshot(case:int):
+    with db() as c:
+        row=c.execute('select report from events where id=? and report is not null',(case,)).fetchone()
+    if not row:raise HTTPException(404,'Unknown investigation')
+    return json.loads(row[0])
+
+@app.post('/ask/{case}')
+def ask(case:int,q:Question):
+    return answer(snapshot(case),q.text)
+
+@app.get('/policies')
+def policies(q:str,asof:date):
+    if not 2<=len(q)<=250:raise HTTPException(422,'Enter 2–250 characters')
+    return retrieve(q,asof)
+
+@app.get('/session')
+def session():
+    user,org,role=principal.get()
+    return dict(user=user,org=org,role=role)
+
+@app.get('/facts/{case}')
+def facts(case:int):
+    r=snapshot(case)
+    return {k:r.get(k) for k in ('number','overOrder','overReceipt','netVariance','flags','citations','steps')}
 
 app.mount("/", StaticFiles(directory="web", html=True))

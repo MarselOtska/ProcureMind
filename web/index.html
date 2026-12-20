@@ -3,227 +3,251 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>
-      ProcureMind — Understand every invoice. Explain every exception.
-    </title>
+    <title>ProcureMind — Understand every invoice. Explain every exception.</title>
     <meta
       name="description"
       content="Investigate a €2,000 invoice discrepancy, trace the evidence and compare seven classifiers on real experiment runs. An independent project by Marsel Otska."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Manrope:wght@400;500;600&display=swap"
     />
     <link rel="stylesheet" href="site.css" />
   </head>
   <body>
     <header>
-      <a class="brand" href="./"
-        ><svg width="29" height="32" viewBox="0 0 30 32" aria-hidden="true">
-          <path
-            fill="#79ceff"
-            d="M1 8 15 0 29 8 15 16ZM1 13 15 21 29 13V20L15 28 1 20Z"
-          /></svg
-        >ProcureMind</a
+      <a class="brand" href="./" aria-label="ProcureMind home"
+        ><svg width="22" height="24" viewBox="0 0 30 32" aria-hidden="true">
+          <path fill="currentColor" d="M1 8 15 0 29 8 15 16ZM1 13 15 21 29 13V20L15 28 1 20Z" /></svg
+        ><span>ProcureMind</span></a
       >
       <nav id="links">
         <a href="#workflow">How it works</a><a href="#simulate">Try a match</a
-        ><a href="#research">Research</a
-        ><a href="workspace.html#lab">Model lab</a>
+        ><a href="#research">Research</a><a href="workspace.html#lab">Model lab</a>
       </nav>
-      <a class="ghost" href="https://github.com/MarselOtska/ProcureMind"
-        >GitHub ↗</a
-      >
-      <button id="menu" aria-controls="links" aria-expanded="false">
-        Menu
-      </button>
+      <div class="right">
+        <a class="quiet" href="https://github.com/MarselOtska/ProcureMind">GitHub</a>
+        <a class="primary capsule" href="workspace.html">Investigate an invoice</a>
+        <button id="menu" class="capsule" aria-controls="links" aria-expanded="false">Menu</button>
+      </div>
     </header>
+
     <main>
       <section class="hero">
-        <div class="light"></div>
-        <div class="dots"></div>
-        <h1>Every invoice<br />tells a story.</h1>
-        <p>
-          Trace a €2,000 discrepancy from the supplier’s invoice to the
-          warehouse receipt.
+        <div class="lattice" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <div class="eyebrow">Invoice investigation</div>
+        <div class="monument">
+          <span class="dot tl"></span><span class="dot tr"></span><span class="dot bl"></span><span class="dot br"></span>
+          <h1>ProcureMind</h1>
+        </div>
+        <p class="promise">
+          Every invoice tells a story.<br /><span
+            >Trace a €2,000 discrepancy from the supplier’s invoice to the warehouse receipt.</span
+          >
         </p>
         <div class="actions">
-          <a class="primary" href="workspace.html"
-            >Investigate an invoice <span>→</span></a
-          ><a class="ghost" href="workspace.html#lab">Explore the model lab</a>
+          <a class="capsule" href="workspace.html">Investigate an invoice <span aria-hidden="true">→</span></a
+          ><a class="capsule" href="workspace.html#lab">Explore the model lab</a>
         </div>
-        <div class="stage">
-          <div class="orbit"></div>
-          <svg
-            class="paths"
-            viewBox="0 0 1400 460"
-            preserveAspectRatio="none"
-            aria-hidden="true"
-          >
-            <path d="M288 153H408L463 208H569M840 256H922L1008 170H1148" />
-            <circle cx="408" cy="153" r="4" />
-            <circle cx="1008" cy="170" r="4" />
-          </svg>
-          <div id="glass" aria-hidden="true">
-            <div class="fallback">
-              <i>Invoice · 120</i><i>Order · 100</i><i>Receipt · 90</i>
+
+        <div class="fan" aria-label="Three views of the ProcureMind workspace">
+          <div class="beams" aria-hidden="true"><i></i><i></i><i></i></div>
+
+          <article class="pane side west" aria-label="Policy evidence">
+            <div class="bar"><i></i><i></i><i></i><span>Policy evidence</span></div>
+            <div class="pane-body">
+              <div class="meta">BM25 + MiniLM · RRF</div>
+              <blockquote>“Verify excess units with purchasing and receiving before release.”</blockquote>
+              <div class="cite">Rheinwerk policy v3 · §4.2</div>
+              <div class="chips"><span>Quantity</span><span>Missing receipt</span></div>
             </div>
-          </div>
-          <div class="wing left">
-            <div class="panel">
-              <div class="caption"><i></i> Three-way match</div>
-              <div class="bars">
-                <div>Invoice <b>120</b></div>
-                <i></i>
-                <div>Purchase order <b>100</b></div>
-                <i></i>
-                <div>Goods receipt <b>90</b></div>
-                <i></i>
+          </article>
+
+          <article class="pane center" aria-label="Invoice reconciliation">
+            <div class="bar"><i></i><i></i><i></i><span>INV-2026-1042 · Three-way match</span></div>
+            <div class="pane-body">
+              <div class="kpis">
+                <div><small>Against order</small><b>+20</b></div>
+                <div><small>Against receipt</small><b>+30</b></div>
+                <div><small>Net variance</small><b>€2,000</b></div>
               </div>
-            </div>
-            <div class="chip"><span>✓</span> Order 4500001842</div>
-          </div>
-          <div class="wing right">
-            <div class="chip"><span>↳</span> INV-2026-1042</div>
-            <div class="panel">
-              <div class="caption"><i></i> Order variance</div>
-              <strong>+€2,000</strong>
-              <div class="spark">
-                <svg viewBox="0 0 210 45" preserveAspectRatio="none">
-                  <defs>
-                    <linearGradient id="fade" x2="0" y2="1">
-                      <stop stop-color="#478cff" stop-opacity=".45" />
-                      <stop offset="1" stop-color="#478cff" stop-opacity="0" />
-                    </linearGradient>
-                  </defs>
-                  <path fill="url(#fade)" d="M0 33H100V8H210V45H0Z" />
-                  <path
-                    fill="none"
-                    stroke="#61bdff"
-                    stroke-width="2"
-                    d="M0 33H100V8H210"
-                  />
-                </svg>
+              <div class="rows">
+                <div><span>Invoice</span><i style="--w: 100%"></i><b class="warn">120</b></div>
+                <div><span>Order 4500001842</span><i style="--w: 83.3%"></i><b>100</b></div>
+                <div><span>Receipt GR-821</span><i style="--w: 75%"></i><b>90</b></div>
               </div>
-              <div class="pair">€10k ordered <b>€12k billed</b></div>
+              <div class="status"><span></span>Awaiting review · €10k ordered, €12k billed</div>
             </div>
-          </div>
+          </article>
+
+          <article class="pane side east" aria-label="Model lab">
+            <div class="bar"><i></i><i></i><i></i><span>Model lab · Macro F1</span></div>
+            <div class="pane-body">
+              <div class="mini"><span>Business rules</span><i style="--w: 100%"></i><b>100%</b></div>
+              <div class="mini"><span>Logistic regression</span><i style="--w: 91.8%"></i><b>91.8%</b></div>
+              <div class="mini hi"><span>LoRA</span><i style="--w: 37%"></i><b>37.0%</b></div>
+              <div class="mini"><span>Base LLM</span><i style="--w: 10%"></i><b>10.0%</b></div>
+              <div class="meta">48 test cases · English and German</div>
+            </div>
+          </article>
         </div>
-        <div class="legend">
-          <span>Rheinwerk Industries &nbsp; / &nbsp; Synthetic case</span
-          ><button id="pause" hidden>Pause motion</button>
-        </div>
+
+        <ul class="strip" aria-label="Capabilities">
+          <li>PDF extraction</li><li>Three-way match</li><li>Policy retrieval</li><li>Seven classifiers</li><li>Human review</li><li>Audit trail</li>
+        </ul>
       </section>
-      <section class="block" id="workflow">
-        <small>INVESTIGATION</small>
-        <h2>How it works</h2>
-        <p>One invoice, three records and two different discrepancies.</p>
-        <div class="steps">
-          <article>
-            <em>01</em>
-            <h3>Receive & understand</h3>
-            <p>
-              Extract the quantity and unit price from a German supplier
-              invoice.
-            </p>
-            <div class="receipt">
+
+      <section class="chapter" id="workflow">
+        <div class="eyebrow">Investigation</div>
+        <h2>One invoice.<br />Three records.</h2>
+        <p class="lede">One invoice, three records and two different discrepancies.</p>
+
+        <svg class="circuit" viewBox="0 0 1040 360" role="img" aria-label="The invoice, order and receipt feed a central three-way match that produces an explained hold">
+          <defs>
+            <radialGradient id="core" cx="50%" cy="20%" r="80%">
+              <stop offset="0" stop-color="#98c0ef" stop-opacity=".28" />
+              <stop offset="1" stop-color="#98c0ef" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="rim" x2="0" y2="1">
+              <stop offset="0" stop-color="#d8ecf8" stop-opacity=".45" />
+              <stop offset=".25" stop-color="#bacff7" stop-opacity=".1" />
+            </linearGradient>
+            <radialGradient id="fadeMask" cx="50%" cy="50%" r="60%">
+              <stop offset=".6" stop-color="#fff" />
+              <stop offset="1" stop-color="#fff" stop-opacity="0" />
+            </radialGradient>
+            <mask id="fade"><rect width="1040" height="360" fill="url(#fadeMask)" /></mask>
+          </defs>
+          <g mask="url(#fade)">
+            <g class="traces">
+              <path d="M0 60H120M0 300H160M1040 70H900M1040 290H880M520 0V40M520 320V360" />
+              <path d="M262 92H360L392 124V160H430" />
+              <path d="M262 180H430" />
+              <path d="M262 268H360L392 236V200H430" />
+              <path d="M610 180H778" />
+              <path class="dash" d="M200 330H460L480 310M840 30H600L580 50" />
+            </g>
+            <g class="mod"><rect x="102" y="62" width="160" height="60" rx="10" /><text x="182" y="88">Invoice</text><text class="v" x="182" y="107">120 × €100</text></g>
+            <g class="mod"><rect x="102" y="150" width="160" height="60" rx="10" /><text x="182" y="176">Purchase order</text><text class="v" x="182" y="195">100 units</text></g>
+            <g class="mod"><rect x="102" y="238" width="160" height="60" rx="10" /><text x="182" y="264">Goods receipt</text><text class="v" x="182" y="283">90 units</text></g>
+            <rect x="380" y="90" width="280" height="180" rx="22" fill="url(#core)" />
+            <g class="mod core"><rect x="430" y="120" width="180" height="120" rx="16" /><text x="520" y="168">Three-way match</text><text class="v" x="520" y="194">+€2,000 variance</text></g>
+            <g class="mod"><rect x="778" y="146" width="170" height="68" rx="10" /><text x="863" y="174">Explained hold</text><text class="v" x="863" y="194">policy v3 · §4.2</text></g>
+            <g class="nodes"><circle cx="430" cy="160" r="3" /><circle cx="430" cy="180" r="3" /><circle cx="430" cy="200" r="3" /><circle cx="778" cy="180" r="3" /><circle cx="392" cy="124" r="2" /><circle cx="392" cy="236" r="2" /></g>
+          </g>
+        </svg>
+
+        <div class="tiles">
+          <article class="tile">
+            <div class="instrument receipt">
               <b>RECHNUNG</b>
-              <div>Industriesensor <b>120 × €100</b></div>
-              <div>Netto <b>€12,000</b></div>
+              <div>Industriesensor <span>120 × €100</span></div>
+              <div>Netto <span>€12,000</span></div>
             </div>
-            <a href="invoice.pdf">Read the original PDF ↗</a>
+            <h3>Receive &amp; understand</h3>
+            <p>Extract the quantity and unit price from a German supplier invoice.</p>
+            <a href="invoice.pdf">Read the original PDF</a>
           </article>
-          <article>
-            <em>02</em>
-            <h3>Match & detect</h3>
-            <p>
-              Compare billed units with both the order and the actual delivery.
-            </p>
-            <div class="numbers">
-              <b>120</b><b>100</b><b>90</b><span>Billed</span
-              ><span>Ordered</span><span>Received</span>
+          <article class="tile">
+            <div class="instrument numbers">
+              <b>120</b><b>100</b><b>90</b><span>Billed</span><span>Ordered</span><span>Received</span>
             </div>
-            <a href="workspace.html">Inspect the differences →</a>
+            <h3>Match &amp; detect</h3>
+            <p>Compare billed units with both the order and the actual delivery.</p>
+            <a href="workspace.html">Inspect the differences</a>
           </article>
-          <article>
-            <em>03</em>
+          <article class="tile">
+            <div class="instrument quote">
+              <q>Verify excess units with purchasing and receiving before release.</q>
+              <span>Rheinwerk policy v3 · §4.2</span>
+            </div>
             <h3>Explain the hold</h3>
-            <p>
-              20 units exceed the order. The warehouse has no receipt for 30 of
-              the billed units.
-            </p>
-            <blockquote>
-              “Verify excess units with purchasing and receiving before
-              release.”
-            </blockquote>
-            <div class="cite">Rheinwerk policy v3 · §4.2</div>
+            <p>20 units exceed the order. The warehouse has no receipt for 30 of the billed units.</p>
           </article>
         </div>
       </section>
-      <section id="simulate" class="block trial">
-        <div>
-          <small>INTERACTIVE EXAMPLE</small>
-          <h2>Ordered doesn’t mean received.</h2>
-          <p>
-            Change the billed quantity. The order covers 100 sensors at €100
-            each. Only 90 reached the warehouse.
-          </p>
-          <div class="presets">
-            <button data-units="90">90 received</button
-            ><button data-units="100">100 ordered</button
-            ><button data-units="120">120 billed</button>
+
+      <section id="simulate" class="chapter trial">
+        <div class="eyebrow">Interactive example</div>
+        <h2>Ordered doesn’t mean<br />received.</h2>
+        <p class="lede">
+          Change the billed quantity. The order covers 100 sensors at €100 each. Only 90 reached the warehouse.
+        </p>
+        <div class="browser">
+          <div class="bar"><i></i><i></i><i></i><span>Reconciliation · Rheinwerk Industries</span></div>
+          <div class="stage">
+            <div class="dial">
+              <label for="units">Units billed <output for="units" id="unitsValue">120</output></label>
+              <input id="units" type="range" min="80" max="130" value="120" />
+              <div class="scale"><span>80</span><span>130</span></div>
+              <div class="presets">
+                <button class="capsule" data-units="90">90 received</button
+                ><button class="capsule" data-units="100">100 ordered</button
+                ><button class="capsule" data-units="120">120 billed</button>
+              </div>
+            </div>
+            <div class="readout">
+              <div class="compare"><span>Against order</span><b id="orderDiff"></b></div>
+              <div class="compare"><span>Against receipt</span><b id="receiptDiff"></b></div>
+              <div class="compare"><span>Net variance</span><b id="netDiff"></b></div>
+              <p role="status" id="explain"></p>
+            </div>
           </div>
-        </div>
-        <div class="dial">
-          <label for="units"
-            >Units billed
-            <output for="units" id="unitsValue">120</output></label
-          >
-          <input id="units" type="range" min="80" max="130" value="120" />
-          <div class="scale"><span>80</span><span>130</span></div>
-          <div class="compare">
-            <span>Against order</span><b id="orderDiff"></b>
-          </div>
-          <div class="compare">
-            <span>Against receipt</span><b id="receiptDiff"></b>
-          </div>
-          <div class="compare">
-            <span>Net variance</span><b id="netDiff"></b>
-          </div>
-          <p role="status" id="explain"></p>
         </div>
       </section>
-      <section class="block research" id="research">
-        <div>
-          <small>MODEL EVALUATION</small>
-          <h2>Did LoRA help?</h2>
-          <p id="finding">
-            Compare seven approaches on the same held-out cases. Inspect
-            individual errors in English and German.
-          </p>
-          <a class="primary" href="workspace.html#lab"
-            >Check the predictions →</a
-          >
-        </div>
-        <div class="panel chart">
+
+      <section class="chapter research" id="research">
+        <div class="eyebrow">Model evaluation</div>
+        <h2>Did LoRA help?</h2>
+        <p class="lede" id="finding">
+          Compare seven approaches on the same held-out cases. Inspect individual errors in English and German.
+        </p>
+        <div class="chart">
           <div class="caption">Macro F1 <span id="size"></span></div>
           <div id="runs">Loading the experiment report…</div>
         </div>
+        <div class="actions"><a class="capsule" href="workspace.html#lab">Check the predictions →</a></div>
       </section>
-      <section class="block final">
-        <small>HUMAN REVIEW</small>
-        <h2>You make the call.</h2>
-        <p>
-          The model can disagree with the evidence. Review the numbers, draft a
-          clarification and record a decision. No money moves.
+
+      <section class="chapter final">
+        <div class="lattice" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <div class="eyebrow">Human review</div>
+        <h2 class="soft">You make the call.</h2>
+        <p class="lede">
+          The model can disagree with the evidence. Review the numbers, draft a clarification and record a decision.
+          No money moves.
         </p>
-        <div class="actions">
-          <a class="primary" href="workspace.html">Start the investigation →</a
-          ><a href="workspace.html#audit" class="ghost">View audit trail</a>
+        <div class="choices">
+          <a class="choice" href="workspace.html">
+            <svg viewBox="0 0 400 170" aria-hidden="true">
+              <path class="tr" d="M0 85H120M280 85H400M200 0V40M60 30H120L140 50M340 140H280L260 120" />
+              <rect class="plate" x="120" y="40" width="160" height="90" rx="14" />
+              <rect class="face" x="140" y="60" width="120" height="14" rx="4" />
+              <rect class="face" x="140" y="84" width="80" height="10" rx="3" />
+              <rect class="face" x="140" y="102" width="100" height="10" rx="3" />
+            </svg>
+            <span class="dot tl"></span><span class="dot tr"></span><span class="dot bl"></span><span class="dot br"></span>
+            <strong>Start the investigation</strong>
+            <span>Reconcile INV-2026-1042 against the order and receipt.</span>
+          </a>
+          <a class="choice" href="workspace.html#audit">
+            <svg viewBox="0 0 400 170" aria-hidden="true">
+              <path class="tr" d="M0 85H140M260 85H400M200 0V30M200 140V170M40 40H100L140 80" />
+              <circle class="plate" cx="200" cy="85" r="55" />
+              <circle class="face" cx="200" cy="85" r="34" />
+              <path class="hand" d="M200 85V62M200 85L216 95" />
+            </svg>
+            <span class="dot tl"></span><span class="dot tr"></span><span class="dot bl"></span><span class="dot br"></span>
+            <strong>View audit trail</strong>
+            <span>Review each recorded decision for this case.</span>
+          </a>
         </div>
+        <a class="capsule social" href="https://github.com/MarselOtska/ProcureMind">View on GitHub</a>
+        <p class="colophon">© 2026 Marsel Otska · Local SAP CAP · Synthetic data · Independent project</p>
       </section>
     </main>
-    <footer>
-      <span>© 2026 Marsel Otska</span
-      ><span>Local SAP CAP · Synthetic data · Independent project</span>
-    </footer>
     <script src="site.js"></script>
-    <script defer src="assets/scene.js"></script>
   </body>
 </html>

@@ -1,4 +1,13 @@
 const $ = (id) => document.getElementById(id);
+const replay=document.documentElement.hasAttribute('data-replay')
+const recorded=replay?fetch('replay.json').then(r=>r.json()):null
+if(replay){
+ $('upload').remove()
+ document.querySelector('.mode').textContent='Read-only replay'
+ document.querySelector('.sidefoot span').textContent='Recorded SAP CAP data'
+ $('status').insertAdjacentHTML('beforebegin','<div class="replay">Public replay · Synthetic records only · <a href="https://github.com/MarselOtska/ProcureMind">Run locally for uploads and review →</a></div>')
+}
+
 const esc = (x) =>
   String(x)
     .replaceAll("&", "&amp;")
@@ -23,6 +32,21 @@ const stats = (items) =>
     .join("") +
   "</div>";
 async function api(url, opts) {
+  if(replay){
+    const data=await recorded
+    if(url==='/investigate')return data.report
+    if(url==='/history')return data.history
+    if(url.startsWith('/prediction/'))return data.prediction
+    if(url.startsWith('/ask/'))return data.answer
+    if(url.startsWith('/policies?')){
+       const params=new URLSearchParams(url.split('?')[1])
+       const year=Number(params.get('asof').slice(0,4))
+       const words=params.get('q').toLowerCase().split(/\s+/).filter(w=>w.length>2)
+       return (year<2025?[]:year===2025?data.old:data.current).filter(d=>words.some(w=>(d.text+' '+d.keywords).toLowerCase().includes(w))).map(d=>({...d,method:'Offline keyword search'}))
+    }
+    if(!['/results.json','/retrieval.json'].includes(url))throw Error('Read-only replay')
+    url=url.slice(1)
+  }
   const r = await fetch(url, opts),
     data = await r.json();
   if (!r.ok)
@@ -55,7 +79,7 @@ async function investigate(file) {
     $("caseInfo").textContent = r.number + "   ·   " + f.Lieferant;
     $("detail").innerHTML =
       `<div class="findings"><div><span>Against order</span><b>${delta(r.overOrder)} <i>units</i></b></div><div><span>Against receipt</span><b>${delta(r.overReceipt)} ${r.overReceipt === null ? "" : "<i>units</i>"}</b></div><div><span>Net variance</span><b>${fmt(r.netVariance)}</b></div><div class="state"><span>Review status</span><b id="reviewStatus">Awaiting review</b></div></div>
-      <div class="grid casegrid"><article><div class="row"><h2>Source document</h2><span class="muted">Page 1 of 1</span></div>
+      <div class="grid casegrid"><article><div class="row"><h2>Source document</h2><span class="muted">${esc(r.method)} · 1 / 1</span></div>
  <div class="tools"><label>Highlight <select id="field">${Object.keys(r.y)
    .map((k) => `<option ${k === "Menge" ? "selected" : ""}>${esc(k)}</option>`)
    .join("")}</select></label><button id="zoom">Zoom in</button></div>
@@ -80,8 +104,9 @@ async function investigate(file) {
      ],
    ],
  )}
- <div class="policy"><h3>Purchasing policy <span>v3</span></h3>${r.evidence.map((e) => "<p>" + esc(e) + "</p>").join("")}<p id="prediction"><button id="predict" class="link">Compare with local LoRA →</button></p></div></article>
- <article class="pad"><h2>Reviewer decision</h2><p>Record a local decision. No messages or payments will be sent.</p>
+ <div class="policy"><h3>Policy evidence <span>· ${esc(r.citations[0]?.method||"Review required")}</span></h3>${r.evidence.map((e) => "<p>" + esc(e) + "</p>").join("")}<p id="prediction"><button id="predict" class="link">Compare with local LoRA →</button></p></div></article>
+ <article class="pad analyst"><h2>Investigation assistant</h2><p>Read-only · Answers use this case’s verified records.</p><div class="askbar"><input id="question" aria-label="Case question" maxlength="250" value="Why does this invoice need review?" ${replay?'readonly':''}><button id="ask" class="primary">${replay?'Show answer':'Ask'}</button></div><div role="status" id="answer"></div><details><summary>Investigation steps</summary><ol>${r.steps.map(t=>'<li>'+esc(t)+'</li>').join('')}</ol></details></article>
+ <article class="pad" id="reviewBox"><h2>Reviewer decision</h2><p>Record a local decision. No messages or payments will be sent.</p>
  <form><label>Next action<select aria-label="Decision"><option>Request clarification</option><option>Route to procurement</option><option>Escalate</option></select></label>
  <label>Review note<textarea aria-label="Reason" placeholder="Add your reason…" required minlength="3" maxlength="500"></textarea></label>
  <div class="row" style="padding:12px 0 0;border:0"><details><summary>Supplier draft</summary><p>Please confirm the figures on ${esc(r.number)} against order ${o.ID}. We recorded ${r.received ?? "no confirmed"} units received and ${esc(f.Menge)} invoiced. Please provide supporting documents.</p></details><button class="primary">Record decision</button></div></form></article></div></div>`;
@@ -114,7 +139,23 @@ async function investigate(file) {
         $("prediction").textContent = e.message;
       }
     };
-    document.querySelector("form").onsubmit = async (e) => {
+    $('ask').onclick=async()=>{
+      $('answer').textContent='Checking evidence…'
+      try{
+        const result=await api('/ask/'+r.id,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:$('question').value})})
+        $('answer').innerHTML='<p>'+esc(result.answer)+'</p><p><strong>'+esc(result.sources.join(' · '))+'</strong></p>'
+      }catch(e){$('answer').textContent=e.message}
+    }
+    $('question').onkeydown=e=>{if(e.key==='Enter')$('ask').click()}
+    if(replay){
+      $('reviewStatus').textContent="Recorded example"
+      $('reviewBox').innerHTML='<h2>Recorded decision</h2><p>Route to procurement · Verify the 30 units without receipt evidence.</p><a class="link" href="#audit">Inspect the example timeline →</a>'
+      $('predict').textContent='View recorded LoRA prediction →'
+      return
+    }
+    const identity=await api('/session')
+    if(identity.role!=='reviewer'){$('reviewBox').innerHTML='<p>Only reviewers can record decisions.</p>';return}
+    document.querySelector("#reviewBox form").onsubmit = async (e) => {
       e.preventDefault();
       const form = e.target;
       try {
@@ -137,7 +178,7 @@ async function investigate(file) {
     error(e);
   }
 }
-$("upload").onclick = () => $("file").click();
+if(!replay) $("upload").onclick = () => $("file").click();
 $("file").onchange = (e) => {
   if (e.target.files.length) investigate(e.target.files[0]);
   e.target.value = "";
@@ -171,6 +212,9 @@ async function lab() {
  <article><div class="row"><h2>Compare one held-out case</h2><select id="pick" aria-label="Select test case">${d.cases.map((c, i) => `<option value="${i}">Case ${i + 1} · ${c.lang} · ${esc(c.supplier)}</option>`).join("")}</select></div><div id="comparison"></div></article>
  <article><div class="row"><h2>Prediction explorer</h2><div class="buttons"><label><input id="errors" type="checkbox"> Errors only</label><span id="count"></span></div></div><div id="examples"></div></article>
  <p>${d.model} · ${d.device.toUpperCase()} · Seed ${d.seed} · Synthetic single-label cases · Test SHA-256 ${d.sha256.slice(0, 12)}</p>`;
+  const search=await api('/retrieval.json')
+  $('results').insertAdjacentHTML('beforeend',`<article class="pad"><h2>Policy retrieval pilot</h2><p>${esc(search.method)} · ${search.cases.length} hand-authored queries · Recall@3 ${pct(search.recall3)} · MRR@3 ${search.mrr3.toFixed(3)}</p><details><summary>Inspect retrieval results</summary>${table(['Query','Expected','Rank'],search.cases.map(c=>[esc(c.query),esc(c.expected),c.rank||'Miss']))}</details></article>
+  <article class="pad"><h2>Adapter training</h2><p>SmolLM2 · Epoch ${d.selected} selected by validation F1</p>${table(['Epoch','Training loss','Validation F1'],d.epochs.map(e=>[e.epoch,e.loss.toFixed(4),pct(e.validation)]))}</article>`)
   function compare() {
     const i = Number($("pick").value),
       c = d.cases[i];
@@ -243,7 +287,7 @@ async function lab() {
   );
 }
 async function route() {
-  const id = ["lab", "audit"].includes(location.hash.slice(1))
+  const id = ["lab", "audit","policy"].includes(location.hash.slice(1))
     ? location.hash.slice(1)
     : "case";
   document.querySelectorAll("section").forEach((s) => (s.hidden = s.id !== id));
@@ -262,6 +306,7 @@ async function route() {
   if (id === "case" && !$("detail").children.length)
     await investigate(await (await fetch("invoice.pdf")).blob());
   if (id === "audit") await historyView();
+  if(id==='policy') await searchPolicies()
 }
 async function historyView() {
   const events = await api("/history");
@@ -273,7 +318,7 @@ async function historyView() {
       if (action.startsWith("Investigated "))
         invoices.set(key, action.slice(13));
     });
-    const rows = events.flatMap(([time, item, note]) => {
+    const rows = events.flatMap(([time, item, note,actor]) => {
       const [key, action] = item.split("|"),
         review = note !== null,
         invoice = invoices.get(key) || "";
@@ -287,7 +332,7 @@ async function historyView() {
       )
         return [];
       return [
-        `<li><div class="dot ${review ? "decision" : ""}"></div><div><strong>${review ? esc(action) : "Invoice investigated"}</strong><p>Case #${esc(key)} ${invoice ? " · " + esc(invoice) : ""}</p>${review ? '<div class="note">' + esc(note) + "</div>" : ""}</div><time>${esc(time)}</time></li>`,
+        `<li><div class="dot ${review ? "decision" : ""}"></div><div><strong>${review ? esc(action) : "Invoice investigated"}</strong><p>${esc(actor||"Local")} · Case #${esc(key)} ${invoice ? " · " + esc(invoice) : ""}</p>${review ? '<div class="note">' + esc(note) + "</div>" : ""}</div><time>${esc(time)}</time></li>`,
       ];
     });
     $("eventCount").textContent =
@@ -311,3 +356,10 @@ document
   .forEach((b) => (b.onclick = () => (location.hash = b.dataset.view)));
 window.onhashchange = () => route().catch(error);
 route().catch(error);
+
+async function searchPolicies(){
+ $('hits').textContent='Searching…'
+ const hits=await api('/policies?'+new URLSearchParams({q:$('query').value,asof:$('asof').value}))
+ $('hits').innerHTML=hits.length?hits.map(h=>`<article class="pad"><h2>${esc(h.source)} · ${esc(h.topic)}</h2><p>${esc(h.text)}</p><p>Effective ${esc(h.effective)} · ${esc(h.method)}</p></article>`).join(''):'<p>No supporting clause found. Escalate for manual review.</p>'
+}
+$('lookup').onsubmit=e=>{e.preventDefault();searchPolicies().catch(error)}

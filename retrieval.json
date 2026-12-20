@@ -1,0 +1,164 @@
+{
+  "method": "BM25 + MiniLM · RRF",
+  "recall3": 1.0,
+  "mrr3": 1.0,
+  "cases": [
+    {
+      "query": "More units were billed than ordered",
+      "expected": "Quantity",
+      "topics": [
+        "Quantity"
+      ],
+      "rank": 1,
+      "ms": 3846.77
+    },
+    {
+      "query": "Zu viel Menge berechnet",
+      "expected": "Quantity",
+      "topics": [
+        "Quantity"
+      ],
+      "rank": 1,
+      "ms": 4.76
+    },
+    {
+      "query": "The delivery note is missing",
+      "expected": "Receipt missing",
+      "topics": [
+        "Receipt missing"
+      ],
+      "rank": 1,
+      "ms": 5.41
+    },
+    {
+      "query": "Kein Wareneingang gebucht",
+      "expected": "Receipt missing",
+      "topics": [
+        "Receipt missing",
+        "Quantity"
+      ],
+      "rank": 1,
+      "ms": 5.87
+    },
+    {
+      "query": "Supplier raised unit price",
+      "expected": "Price",
+      "topics": [
+        "Price",
+        "Duplicate",
+        "Quantity"
+      ],
+      "rank": 1,
+      "ms": 5.97
+    },
+    {
+      "query": "Einzelpreis stimmt nicht",
+      "expected": "Price",
+      "topics": [
+        "Price",
+        "Matched"
+      ],
+      "rank": 1,
+      "ms": 4.54
+    },
+    {
+      "query": "Invoice uses a different currency",
+      "expected": "Currency",
+      "topics": [
+        "Currency",
+        "Duplicate",
+        "Arithmetic"
+      ],
+      "rank": 1,
+      "ms": 5.27
+    },
+    {
+      "query": "Fremdwährung auf der Rechnung",
+      "expected": "Currency",
+      "topics": [
+        "Currency",
+        "Terms",
+        "Price"
+      ],
+      "rank": 1,
+      "ms": 4.48
+    },
+    {
+      "query": "Repeated invoice number",
+      "expected": "Duplicate",
+      "topics": [
+        "Duplicate",
+        "Arithmetic"
+      ],
+      "rank": 1,
+      "ms": 4.53
+    },
+    {
+      "query": "Rechnung doppelt eingereicht",
+      "expected": "Duplicate",
+      "topics": [
+        "Duplicate"
+      ],
+      "rank": 1,
+      "ms": 4.7
+    },
+    {
+      "query": "Incorrect net calculation",
+      "expected": "Arithmetic",
+      "topics": [
+        "Arithmetic"
+      ],
+      "rank": 1,
+      "ms": 4.4
+    },
+    {
+      "query": "Rechenfehler beim Nettobetrag",
+      "expected": "Arithmetic",
+      "topics": [
+        "Arithmetic",
+        "Price",
+        "Quantity"
+      ],
+      "rank": 1,
+      "ms": 4.4
+    },
+    {
+      "query": "Which payment terms apply?",
+      "expected": "Terms",
+      "topics": [
+        "Terms"
+      ],
+      "rank": 1,
+      "ms": 4.63
+    },
+    {
+      "query": "Zahlungsziel prüfen",
+      "expected": "Terms",
+      "topics": [
+        "Terms",
+        "Receipt missing",
+        "Quantity"
+      ],
+      "rank": 1,
+      "ms": 4.37
+    },
+    {
+      "query": "Everything matched, no discrepancy",
+      "expected": "Matched",
+      "topics": [
+        "Matched"
+      ],
+      "rank": 1,
+      "ms": 4.6
+    },
+    {
+      "query": "Alles stimmt überein",
+      "expected": "Matched",
+      "topics": [
+        "Matched"
+      ],
+      "rank": 1,
+      "ms": 4.33
+    }
+  ]
+}

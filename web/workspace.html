@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><title>ProcureMind · Rheinwerk Industries</title>
+  <link rel="stylesheet" href="style.css" />
+  <header>
+    <a class="brand" href="./" aria-label="ProcureMind home">
+      <svg width="30" height="32" viewBox="0 0 30 32" aria-hidden="true">
+        <path
+          fill="#66baff"
+          d="M1 8 15 0 29 8 15 16ZM1 13 15 21 29 13V20L15 28 1 20Z"
+        /></svg
+      >ProcureMind
+    </a>
+    <div class="org">
+      <b>RI</b>
+      <div>Rheinwerk<span>Industries GmbH</span></div>
+    </div>
+    <nav aria-label="Workspace">
+      <small>Workspace</small>
+      <button data-view="case">
+        <svg viewBox="0 0 24 24">
+          <path d="M5 3h10l4 4v14H5zM14 3v5h5M9 12h6m-6 4h4" /></svg
+        >Investigation
+      </button>
+      <button data-view="lab">
+        <svg viewBox="0 0 24 24">
+          <path d="M3 3v18h18M8 16v-5m5 5V5m5 11V8" /></svg
+        >Model lab
+      </button>
+      <button data-view="audit">
+        <svg viewBox="0 0 24 24">
+          <path d="M3 11a9 9 0 1 1 2 7M3 5v6h6m3-4v6l4 2" /></svg
+        >Audit trail
+      </button>
+    </nav>
+    <div class="sidefoot">
+      <a href="./">← &nbsp; Product overview</a
+      ><span>Local SAP CAP · DE01</span>
+    </div>
+  </header>
+  <main>
+    <div class="utility">
+      <span>Rheinwerk Industries <i>/</i> <b id="crumb"></b></span
+      ><span class="mode">Synthetic workspace</span>
+    </div>
+    <div id="status" role="status"></div>
+    <section id="case" hidden>
+      <div class="top">
+        <div>
+          <h1>Invoice investigation</h1>
+          <p id="caseInfo">Reconcile invoice, order and receipt.</p>
+        </div>
+        <div class="buttons">
+          <a href="invoice.pdf" download>Download sample</a
+          ><button class="primary" id="upload">Upload PDF</button
+          ><input hidden type="file" id="file" accept=".pdf" />
+        </div>
+      </div>
+      <div id="detail"></div>
+    </section>
+    <section id="lab" hidden>
+      <div class="top">
+        <div>
+          <h1>Model evaluation</h1>
+          <p>
+            ProcureBench &nbsp; / &nbsp; Experiment 01 &nbsp; · &nbsp; English
+            and German
+          </p>
+        </div>
+        <a href="results.json" download>Export results ↓</a>
+      </div>
+      <div id="results"></div>
+    </section>
+    <section id="audit" hidden>
+      <div class="top">
+        <div>
+          <h1>Audit trail</h1>
+          <p>Review the latest 50 local events. All times are UTC.</p>
+        </div>
+        <button id="refresh">Refresh history</button>
+      </div>
+      <div class="filters">
+        <label
+          >Search history<input
+            id="search"
+            type="search"
+            placeholder="Invoice, case or note" /></label
+        ><label
+          >Event type<select id="kind">
+            <option>All events</option>
+            <option>Investigations</option>
+            <option>Decisions</option>
+          </select></label
+        ><span id="eventCount" role="status"></span>
+      </div>
+      <article id="events"></article>
+    </section>
+    <footer>
+      ProcureMind &nbsp; / &nbsp; Created by Marsel Otska
+      <span>Synthetic data · Local SAP CAP · No payments</span>
+    </footer>
+  </main>
+  <script src="app.js"></script>
+</html>

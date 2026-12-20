@@ -1,0 +1,17 @@
+{
+  "name": "design",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "build": "esbuild scene.js --bundle --minify --outfile=../web/assets/scene.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "type": "commonjs",
+  "dependencies": {
+    "@fontsource-variable/geist": "5.3.1",
+    "esbuild": "0.25.12",
+    "three": "0.180.0"
+  }
+}

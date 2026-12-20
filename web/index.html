@@ -1,61 +1,229 @@
 <!doctype html>
 <html lang="en">
-  <meta charset="utf-8" /><meta
-    name="viewport"
-    content="width=device-width, initial-scale=1"
-  /><title>ProcureMind · Rheinwerk Industries</title>
-  <link rel="stylesheet" href="style.css" />
-  <header>
-    <div class="brand">
-      <svg width="30" height="32" viewBox="0 0 30 32" aria-hidden="true">
-        <path
-          fill="#66baff"
-          d="M1 8 15 0 29 8 15 16ZM1 13 15 21 29 13V20L15 28 1 20Z"
-        /></svg
-      >ProcureMind
-    </div>
-    <nav>
-      <button data-view="case">Investigation</button
-      ><button data-view="lab">Model lab</button
-      ><button data-view="audit">Audit trail</button>
-    </nav>
-    <span class="company">Rheinwerk Industries &nbsp; / &nbsp; DE01</span>
-  </header>
-  <main>
-    <div id="status" role="status"></div>
-    <section id="case" hidden>
-      <div class="top">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>
+      ProcureMind — Understand every invoice. Explain every exception.
+    </title>
+    <meta
+      name="description"
+      content="Investigate a €2,000 invoice discrepancy, trace the evidence and compare seven classifiers on real experiment runs. An independent project by Marsel Otska."
+    />
+    <link rel="stylesheet" href="site.css" />
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="./"
+        ><svg width="29" height="32" viewBox="0 0 30 32" aria-hidden="true">
+          <path
+            fill="#79ceff"
+            d="M1 8 15 0 29 8 15 16ZM1 13 15 21 29 13V20L15 28 1 20Z"
+          /></svg
+        >ProcureMind</a
+      >
+      <nav id="links">
+        <a href="#workflow">How it works</a><a href="#simulate">Try a match</a
+        ><a href="#research">Research</a
+        ><a href="workspace.html#lab">Model lab</a>
+      </nav>
+      <a class="ghost" href="https://github.com/MarselOtska/ProcureMind"
+        >GitHub ↗</a
+      >
+      <button id="menu" aria-controls="links" aria-expanded="false">
+        Menu
+      </button>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="light"></div>
+        <div class="dots"></div>
+        <h1>Every invoice<br />tells a story.</h1>
+        <p>
+          Trace a €2,000 discrepancy from the supplier’s invoice to the
+          warehouse receipt.
+        </p>
+        <div class="actions">
+          <a class="primary" href="workspace.html"
+            >Investigate an invoice <span>→</span></a
+          ><a class="ghost" href="workspace.html#lab">Explore the model lab</a>
+        </div>
+        <div class="stage">
+          <div class="orbit"></div>
+          <svg
+            class="paths"
+            viewBox="0 0 1400 460"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <path d="M288 153H408L463 208H569M840 256H922L1008 170H1148" />
+            <circle cx="408" cy="153" r="4" />
+            <circle cx="1008" cy="170" r="4" />
+          </svg>
+          <div id="glass" aria-hidden="true">
+            <div class="fallback">
+              <i>Invoice · 120</i><i>Order · 100</i><i>Receipt · 90</i>
+            </div>
+          </div>
+          <div class="wing left">
+            <div class="panel">
+              <div class="caption"><i></i> Three-way match</div>
+              <div class="bars">
+                <div>Invoice <b>120</b></div>
+                <i></i>
+                <div>Purchase order <b>100</b></div>
+                <i></i>
+                <div>Goods receipt <b>90</b></div>
+                <i></i>
+              </div>
+            </div>
+            <div class="chip"><span>✓</span> Order 4500001842</div>
+          </div>
+          <div class="wing right">
+            <div class="chip"><span>↳</span> INV-2026-1042</div>
+            <div class="panel">
+              <div class="caption"><i></i> Order variance</div>
+              <strong>+€2,000</strong>
+              <div class="spark">
+                <svg viewBox="0 0 210 45" preserveAspectRatio="none">
+                  <defs>
+                    <linearGradient id="fade" x2="0" y2="1">
+                      <stop stop-color="#478cff" stop-opacity=".45" />
+                      <stop offset="1" stop-color="#478cff" stop-opacity="0" />
+                    </linearGradient>
+                  </defs>
+                  <path fill="url(#fade)" d="M0 33H100V8H210V45H0Z" />
+                  <path
+                    fill="none"
+                    stroke="#61bdff"
+                    stroke-width="2"
+                    d="M0 33H100V8H210"
+                  />
+                </svg>
+              </div>
+              <div class="pair">€10k ordered <b>€12k billed</b></div>
+            </div>
+          </div>
+        </div>
+        <div class="legend">
+          <span>Rheinwerk Industries &nbsp; / &nbsp; Synthetic case</span
+          ><button id="pause" hidden>Pause motion</button>
+        </div>
+      </section>
+      <section class="block" id="workflow">
+        <small>INVESTIGATION</small>
+        <h2>How it works</h2>
+        <p>One invoice, three records and two different discrepancies.</p>
+        <div class="steps">
+          <article>
+            <em>01</em>
+            <h3>Receive & understand</h3>
+            <p>
+              Extract the quantity and unit price from a German supplier
+              invoice.
+            </p>
+            <div class="receipt">
+              <b>RECHNUNG</b>
+              <div>Industriesensor <b>120 × €100</b></div>
+              <div>Netto <b>€12,000</b></div>
+            </div>
+            <a href="invoice.pdf">Read the original PDF ↗</a>
+          </article>
+          <article>
+            <em>02</em>
+            <h3>Match & detect</h3>
+            <p>
+              Compare billed units with both the order and the actual delivery.
+            </p>
+            <div class="numbers">
+              <b>120</b><b>100</b><b>90</b><span>Billed</span
+              ><span>Ordered</span><span>Received</span>
+            </div>
+            <a href="workspace.html">Inspect the differences →</a>
+          </article>
+          <article>
+            <em>03</em>
+            <h3>Explain the hold</h3>
+            <p>
+              20 units exceed the order. The warehouse has no receipt for 30 of
+              the billed units.
+            </p>
+            <blockquote>
+              “Verify excess units with purchasing and receiving before
+              release.”
+            </blockquote>
+            <div class="cite">Rheinwerk policy v3 · §4.2</div>
+          </article>
+        </div>
+      </section>
+      <section id="simulate" class="block trial">
         <div>
-          <small>ACCOUNTS PAYABLE &nbsp; / &nbsp; INVESTIGATIONS</small>
-          <h1>Invoice investigation</h1>
+          <small>INTERACTIVE EXAMPLE</small>
+          <h2>Ordered doesn’t mean received.</h2>
+          <p>
+            Change the billed quantity. The order covers 100 sensors at €100
+            each. Only 90 reached the warehouse.
+          </p>
+          <div class="presets">
+            <button data-units="90">90 received</button
+            ><button data-units="100">100 ordered</button
+            ><button data-units="120">120 billed</button>
+          </div>
         </div>
-        <div class="buttons">
-          <a href="invoice.pdf" download>Download sample</a
-          ><button class="primary" id="upload">↑ &nbsp; Upload PDF</button
-          ><input hidden type="file" id="file" accept=".pdf" />
+        <div class="dial">
+          <label for="units"
+            >Units billed
+            <output for="units" id="unitsValue">120</output></label
+          >
+          <input id="units" type="range" min="80" max="130" value="120" />
+          <div class="scale"><span>80</span><span>130</span></div>
+          <div class="compare">
+            <span>Against order</span><b id="orderDiff"></b>
+          </div>
+          <div class="compare">
+            <span>Against receipt</span><b id="receiptDiff"></b>
+          </div>
+          <div class="compare">
+            <span>Net variance</span><b id="netDiff"></b>
+          </div>
+          <p role="status" id="explain"></p>
         </div>
-      </div>
-      <div id="detail"></div>
-    </section>
-    <section id="lab" hidden>
-      <div class="top">
+      </section>
+      <section class="block research" id="research">
         <div>
-          <small>PROCUREBENCH &nbsp; / &nbsp; EXPERIMENT 01</small>
-          <h1>Model evaluation laboratory</h1>
+          <small>MODEL EVALUATION</small>
+          <h2>Did LoRA help?</h2>
+          <p id="finding">
+            Compare seven approaches on the same held-out cases. Inspect
+            individual errors in English and German.
+          </p>
+          <a class="primary" href="workspace.html#lab"
+            >Check the predictions →</a
+          >
         </div>
-        <a href="results.json" download>Export results ↓</a>
-      </div>
-      <div id="results"></div>
-    </section>
-    <section id="audit" hidden>
-      <small>LOCAL WORKSPACE &nbsp; / &nbsp; LAST 50 EVENTS</small>
-      <h1>Audit trail</h1>
-      <article id="events"></article>
-    </section>
+        <div class="panel chart">
+          <div class="caption">Macro F1 <span id="size"></span></div>
+          <div id="runs">Loading the experiment report…</div>
+        </div>
+      </section>
+      <section class="block final">
+        <small>HUMAN REVIEW</small>
+        <h2>You make the call.</h2>
+        <p>
+          The model can disagree with the evidence. Review the numbers, draft a
+          clarification and record a decision. No money moves.
+        </p>
+        <div class="actions">
+          <a class="primary" href="workspace.html">Start the investigation →</a
+          ><a href="workspace.html#audit" class="ghost">View audit trail</a>
+        </div>
+      </section>
+    </main>
     <footer>
-      ProcureMind &nbsp; / &nbsp; Created by Marsel Otska
-      <span>Synthetic data · Local SAP CAP · No payments</span>
+      <span>© 2026 Marsel Otska</span
+      ><span>Local SAP CAP · Synthetic data · Independent project</span>
     </footer>
-  </main>
-  <script src="app.js"></script>
+    <script src="site.js"></script>
+    <script defer src="assets/scene.js"></script>
+  </body>
 </html>

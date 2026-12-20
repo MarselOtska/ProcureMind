@@ -3,6 +3,8 @@
 **Understand every invoice. Explain every exception.**
 Created by [Marsel Otska](https://github.com/MarselOtska) · Independent enterprise AI research prototype
 
+![ProcureMind overview with the three-document match](docs/overview.png)
+
 A supplier bills for **120 sensors**. Purchasing ordered **100**. The warehouse received **90**. Which number should accounts payable challenge?
 
 Both differences matter. ProcureMind traces the **€2,000 order overrun** and the **30 units without receipt evidence** to their respective records. A reviewer can inspect the policy, draft a clarification and record a decision without sending money or touching a live ERP.
@@ -43,7 +45,7 @@ make verify
 make demo
 ```
 
-Open [the investigation](http://127.0.0.1:8117/) or [the model lab](http://127.0.0.1:8117/#lab). The first visit processes the bundled invoice. Select a model name to inspect its confusion matrix, language scores and errors. Stop the demo before running verification again because both use port 4104.
+Open [the overview](http://127.0.0.1:8117/), [the investigation](http://127.0.0.1:8117/workspace.html) or [the model lab](http://127.0.0.1:8117/workspace.html#lab). On the overview, try 100 billed units to see why a matching order can still leave 10 units without receipt evidence. The investigation processes the bundled invoice. Select a field to highlight its source row on the rendered PDF. Filter the audit timeline by event type or search for an invoice, case or note. In the lab, choose an individual case to compare all seven stored predictions. Select a model name to inspect its confusion matrix, language scores and errors. Stop the demo before running verification again because both use port 4104.
 
 ```sh
 make train-lora
@@ -55,7 +57,7 @@ This downloads a pinned [Apache-2.0 base checkpoint](https://huggingface.co/Hugg
 
 Local SAP CAP 9 serves synthetic purchase orders and goods receipts through read-only OData V4. FastAPI extracts a single German text-PDF layout, uses decimal arithmetic and selects fictional policy clauses by rule. The experiment uses a separate minimal retrieval baseline. All records are fictional. No certification, SAP affiliation, live deployment or production readiness is implied.
 
-[Implementation status](IMPLEMENTATION_STATUS.md) · [Copyright and permissions](LICENSE)
+[Design study](docs/design/REFERENCES.md) · [Roadmap](ROADMAP.md) · [Implementation status](IMPLEMENTATION_STATUS.md) · [Copyright and permissions](LICENSE)
 
 **#SAPCAP #OData #FastAPI #PyTorch #LoRA #PEFT #RAG #MachineLearning #Procurement #ResponsibleAI**
 

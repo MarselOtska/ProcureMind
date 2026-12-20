@@ -1,3 +1,4 @@
+import base64
 import io, json, sqlite3, re
 from decimal import Decimal as D
 from pathlib import Path
@@ -24,7 +25,7 @@ async def guard(request: Request, call_next):
         return JSONResponse({"detail": "Cross-origin request denied"}, 403)
     response = await call_next(request)
     response.headers["Content-Security-Policy"] = (
-        "default-src 'self'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'"
+        "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'"
     )
     response.headers["X-Content-Type-Options"] = "nosniff"
     return response
@@ -53,11 +54,23 @@ def parse(raw):
         f = dict(rows)
         if len(f) != len(rows) or not re.fullmatch(r"\d{10}", f["Bestellung"]):
             raise ValueError
-        return f, [
-            round(w["top"] / page.height * 100, 2)
-            for w in page.extract_words()
-            if w["text"] == "Menge"
-        ]
+        if not (
+            100 <= page.width <= 1600
+            and 100 <= page.height <= 2000
+            and 0.5 <= page.height / page.width <= 2
+        ):
+            raise ValueError
+        words = page.extract_words()
+        positions = {}
+        for key in f:
+            label = next((w for w in words if w["text"] == key), None)
+            if label:
+                positions[key] = round(
+                    (label["top"] - page.bbox[1]) / page.height * 100, 3
+                )
+        buffer = io.BytesIO()
+        page.to_image(width=1100, antialias=True).original.save(buffer, format="PNG")
+        return f, positions, base64.b64encode(buffer.getvalue()).decode("ascii")
 
 
 policies = {
@@ -115,7 +128,7 @@ async def investigate(request: Request):
         if len(raw) > 2000000:
             raise HTTPException(413, "Maximum size is 2 MB")
     try:
-        f, y = parse(bytes(raw))
+        f, y, preview = parse(bytes(raw))
     except Exception:
         raise HTTPException(
             422, "Use a one-page German sample PDF with a valid order number."
@@ -148,6 +161,7 @@ async def investigate(request: Request):
         report["id"] = c.execute(
             "insert into events(report) values(?)", (json.dumps(report),)
         ).lastrowid
+    report["preview"] = preview
     return report
 
 
